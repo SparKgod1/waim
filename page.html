@@ -122,13 +122,10 @@
     <p>We train WAIM jointly across embodiments using <strong>action images</strong> as a shared visual action space. Each decoder combines visual features, the instruction and the robot’s current state to generate commands.</p>
   </div>
   <div id="action-image-media">
-    <div class="ai-toolbar">
-      <div class="ai-tabs" role="tablist" aria-label="Training demonstrations">
-        <button id="ai-lift" role="tab" aria-selected="true" aria-controls="ai-example">Lift</button>
-        <button id="ai-place" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Place</button>
-        <button id="ai-transfer" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Transfer</button>
-      </div>
-      <span class="ai-source">Training demonstrations</span>
+    <div class="ai-tabs" role="tablist" aria-label="Action image examples">
+      <button id="ai-lift" role="tab" aria-selected="true" aria-controls="ai-example">Example 1</button>
+      <button id="ai-place" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Example 2</button>
+      <button id="ai-transfer" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Example 3</button>
     </div>
     <div class="ai-layout">
       <div id="ai-example" role="tabpanel" aria-labelledby="ai-lift">
@@ -147,7 +144,7 @@
               <canvas width="384" height="288" id="ai-camera" role="img" aria-label="Camera view with the action image overlaid"></canvas>
             </div>
             <div class="ai-view">
-              <div class="ai-label">Action image<span class="ai-size">384 × 288</span></div>
+              <div class="ai-label">Action image</div>
               <canvas width="384" height="288" id="ai-map" role="img" aria-label="Colored pose axes at the same instant, on a black background"></canvas>
             </div>
           </div>
@@ -167,16 +164,20 @@
       <div class="ai-notes">
         <dl>
           <div>
-            <dt>Channel isolation</dt>
-            <dd>Separate color channels encode gripper closure independently of pose.</dd>
+            <dt>Gaussian smoothing</dt>
+            <dd>Pixel intensity falls off smoothly around each axis. Small gripper motions produce gradual changes that are easier for WAIM to predict.</dd>
           </div>
           <div>
-            <dt>Visual alignment</dt>
-            <dd>Colored axes meet at the projected fingertips and show the gripper’s orientation.</dd>
+            <dt>End-effector alignment</dt>
+            <dd>We use camera calibration to align the axes precisely with each gripper’s projected fingertip position in the RGB frame.</dd>
+          </div>
+          <div>
+            <dt>Color-coded axes</dt>
+            <dd>We assign six distinct colors to the X, Y and Z axes of the left and right grippers so each hand’s orientation is easy to read.</dd>
           </div>
           <div>
             <dt>Depth scaling</dt>
-            <dd>The axes grow as the gripper approaches the camera, making depth visible in 2D.</dd>
+            <dd>We scale all three axes by the inverse of the gripper’s depth in the camera frame. The closer the gripper, the longer the axes appear.</dd>
           </div>
         </dl>
         <a href="assets/paper/waim-paper.pdf#page=3" target="_blank" rel="noopener">Paper · Sections 3.2–3.3 <span aria-hidden="true">↗</span></a>
