@@ -1,0 +1,230 @@
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WAIM — World Action Image Models</title>
+  <meta name="description" content="A shared visual action plan for cross-embodiment manipulation. Explore WAIM's real-robot demonstrations, benchmark comparisons and visual action planning.">
+  <meta name="theme-color" content="#10171d">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('waim-theme')||'light'}catch(e){}</script>
+  <link rel="stylesheet" href="style.css"><link rel="apple-touch-icon" href="assets/touch-icon.png"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="action-image.css">
+  <script src="assets/data.js" defer></script><script src="method.js" defer></script><script src="app.js" defer></script><script src="experience.js" defer></script>
+  <script src="assets/action/frames.js" defer></script><script src="action-image.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#benchmarks">Skip to content</a>
+<header class="nav"><a class="brand" href="#" aria-label="WAIM home"><img src="assets/waim.png" alt="WAIM" width="226" height="113"></a><nav id="main-nav" aria-label="Main navigation"><a href="#benchmarks">Benchmarks</a><a href="#idea">Action images</a><a href="#overview">Film</a><a href="#demos">Real robots</a><a href="#robustness">Robustness</a><a href="#results">Scaling</a><a href="#method">Method</a><a href="#citation">Resources</a></nav><div class="nav-actions"><button id="theme-toggle" aria-label="Switch to light theme" title="Switch color theme">☀</button><button id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button></div><div class="reading-progress" aria-hidden="true"></div></header>
+<main>
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="cover" aria-hidden="true">
+    <video id="cover-film" muted loop playsinline preload="none" data-wide-poster="assets/figs/cover.jpg" data-small-poster="assets/figs/cover-mobile.jpg" data-wide="assets/video/cover.mp4" data-small="assets/video/cover-mobile.mp4"></video>
+  </div>
+  <div class="wrap hero-layout">
+    <div class="hero-content">
+      <h1 id="hero-title">World Action<br><span>Image Models.</span></h1>
+      <p class="hero-subtitle">Scaling cross-embodiment manipulation<br> with a shared visual action plan.</p>
+      <div class="hero-links">
+        <a class="button primary" href="assets/paper/waim-paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#overview"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 2l10 6L2 14Z" fill="currentColor"/></svg>Watch the film</a>
+        <a class="supplement-link" href="assets/paper/waim-supplement.pdf" target="_blank" rel="noopener">Supplement ↗</a>
+      </div>
+      <p class="authors">Anonymous authors</p>
+      <p class="affiliation" lang="zh-CN">中国科学院工业人工智能研究所 × 国防科大</p>
+    </div>
+  </div>
+  <p class="sr-only">Robot head-camera videos from pretraining demonstrations. Each tile overlays the recorded action images on the corresponding RGB frames.</p>
+  <div class="cover-controls">
+    <span id="cover-scene">360 pretraining episodes</span>
+    <button id="motion-toggle" aria-label="Pause motion" title="Pause motion" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 2h3v12H4zM10 2h3v12h-3z" fill="currentColor"/><path class="play" d="M3 2l11 6-11 6Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</section>
+
+<section id="benchmarks" class="wrap section" aria-labelledby="benchmark-title">
+  <div class="band-heading"><h2 id="benchmark-title">One model. Four benchmarks.</h2><a href="assets/paper/waim-paper.pdf#page=1" target="_blank" rel="noopener">Paper · Figure 1 <span aria-hidden="true">↗</span></a></div>
+  <figure class="teaser"><div class="teaser-chart"><span class="teaser-unit">Score (%)</span>
+<svg class="teaser-panel" viewBox="15.0 -7 281 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LIBERO. WAIM: 99.2%, Cosmos-Policy: 98.5%, Fast-WAM: 97.6%, π0.5: 96.9%" font-family="Times New Roman, Times, serif"><g id="benchmark-0" aria-label="LIBERO" data-y-min="95" data-y-max="100">
+<line x1="44" y1="115" x2="289.24" y2="115" stroke="#A7B4C6" stroke-width="1.2"/>
+<text x="36" y="118" font-size="10.5" font-weight="400" text-anchor="end" fill="#718096">95</text>
+<rect style="--order:0" data-model="waim" data-score="99.2" x="44" y="22.600" width="38" height="92.400" fill="#0861F2" fill-opacity="0.98"><title>WAIM: 99.2%</title></rect>
+<text class="score" style="--order:0" x="63" y="11.599999999999937" font-size="15" font-weight="700" text-anchor="middle" fill="#0861F2">99.2</text>
+<text x="63" y="133" font-size="12" font-weight="700" text-anchor="middle" fill="#0861F2">WAIM</text>
+<rect style="--order:1" data-model="cosmos" data-score="98.5" x="106.41333333333333" y="38.000" width="38" height="77.000" fill="#B8CFEE" fill-opacity="0.98"><title>Cosmos-Policy: 98.5%</title></rect>
+<text class="score" style="--order:1" x="125.41333333333333" y="27" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">98.5</text>
+<text x="125.41333333333333" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">Cosmos</text>
+<text x="125.41333333333333" y="146" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">Policy</text>
+<rect style="--order:2" data-model="fastwam" data-score="97.6" x="168.82666666666665" y="57.800" width="38" height="57.200" fill="#91B7F2" fill-opacity="0.95"><title>Fast-WAM: 97.6%</title></rect>
+<text class="score" style="--order:2" x="187.82666666666665" y="46.800000000000125" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">97.6</text>
+<text x="187.82666666666665" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">Fast-WAM</text>
+<rect style="--order:3" data-model="pi05" data-score="96.9" x="231.24" y="73.200" width="38" height="41.800" fill="#D8E3F2" fill-opacity="0.95"><title>π0.5: 96.9%</title></rect>
+<text class="score" style="--order:3" x="250.24" y="62.199999999999875" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">96.9</text>
+<text x="250.24" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">π0.5</text>
+<text x="156.62" y="162" font-size="18" font-weight="400" text-anchor="middle" fill="#687B96">LIBERO</text>
+</g></svg>
+<svg class="teaser-panel" viewBox="324.24 -7 281 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LIBERO-Plus. WAIM: 86.86%, ACoT-VLA: 86.6%, π0.5: 84.4%, Cosmos-Policy: 82.2%" font-family="Times New Roman, Times, serif"><g id="benchmark-1" aria-label="LIBERO-Plus" data-y-min="80" data-y-max="90">
+<line x1="353.24" y1="115" x2="598.48" y2="115" stroke="#A7B4C6" stroke-width="1.2"/>
+<text x="345.24" y="118" font-size="10.5" font-weight="400" text-anchor="end" fill="#718096">80</text>
+<rect style="--order:0" data-model="waim" data-score="86.86" x="353.24" y="39.540" width="38" height="75.460" fill="#0861F2" fill-opacity="0.98"><title>WAIM: 86.86%</title></rect>
+<text class="score" style="--order:0" x="372.24" y="28.540000000000006" font-size="15" font-weight="700" text-anchor="middle" fill="#0861F2">86.86</text>
+<text x="372.24" y="133" font-size="12" font-weight="700" text-anchor="middle" fill="#0861F2">WAIM</text>
+<rect style="--order:1" data-model="acotvla" data-score="86.6" x="415.65333333333336" y="42.400" width="38" height="72.600" fill="#A9C3E7" fill-opacity="0.95"><title>ACoT-VLA: 86.6%</title></rect>
+<text class="score" style="--order:1" x="434.65333333333336" y="31.400000000000063" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">86.6</text>
+<text x="434.65333333333336" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">ACoT-VLA</text>
+<rect style="--order:2" data-model="pi05" data-score="84.4" x="478.06666666666666" y="66.600" width="38" height="48.400" fill="#D8E3F2" fill-opacity="0.95"><title>π0.5: 84.4%</title></rect>
+<text class="score" style="--order:2" x="497.06666666666666" y="55.59999999999994" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">84.4</text>
+<text x="497.06666666666666" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">π0.5</text>
+<rect style="--order:3" data-model="cosmos" data-score="82.2" x="540.48" y="90.800" width="38" height="24.200" fill="#B8CFEE" fill-opacity="0.98"><title>Cosmos-Policy: 82.2%</title></rect>
+<text class="score" style="--order:3" x="559.48" y="79.79999999999997" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">82.2</text>
+<text x="559.48" y="133" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">Cosmos</text>
+<text x="559.48" y="146" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">Policy</text>
+<text x="465.86" y="162" font-size="18" font-weight="400" text-anchor="middle" fill="#687B96">LIBERO-Plus</text>
+</g></svg>
+<svg class="teaser-panel" viewBox="15.0 155 281 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RoboColiseum (IF). WAIM: 90.43%, GigaBrain-0.7: 81.66%, ACoT-VLA: 75.7%, π0.5: 74.6%" font-family="Times New Roman, Times, serif"><g id="benchmark-2" aria-label="RoboColiseum (IF)" data-y-min="70" data-y-max="95">
+<line x1="44" y1="277" x2="289.24" y2="277" stroke="#A7B4C6" stroke-width="1.2"/>
+<text x="36" y="280" font-size="10.5" font-weight="400" text-anchor="end" fill="#718096">70</text>
+<rect style="--order:0" data-model="waim" data-score="90.43" x="44" y="187.108" width="38" height="89.892" fill="#0861F2" fill-opacity="0.98"><title>WAIM: 90.43%</title></rect>
+<text class="score" style="--order:0" x="63" y="176.10799999999998" font-size="15" font-weight="700" text-anchor="middle" fill="#0861F2">90.43</text>
+<text x="63" y="295" font-size="12" font-weight="700" text-anchor="middle" fill="#0861F2">WAIM</text>
+<rect style="--order:1" data-model="gigabrain" data-score="81.66" x="106.41333333333333" y="225.696" width="38" height="51.304" fill="#739ACA" fill-opacity="0.8"><title>GigaBrain-0.7: 81.66%</title></rect>
+<text class="score" style="--order:1" x="125.41333333333333" y="214.69600000000003" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">81.66</text>
+<text x="125.41333333333333" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">GigaBrain</text>
+<text x="125.41333333333333" y="308" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">0.7</text>
+<rect style="--order:2" data-model="acotvla" data-score="75.7" x="168.82666666666665" y="251.920" width="38" height="25.080" fill="#A9C3E7" fill-opacity="0.95"><title>ACoT-VLA: 75.7%</title></rect>
+<text class="score" style="--order:2" x="187.82666666666665" y="240.92" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">75.7</text>
+<text x="187.82666666666665" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">ACoT-VLA</text>
+<rect style="--order:3" data-model="pi05" data-score="74.6" x="231.24" y="256.760" width="38" height="20.240" fill="#D8E3F2" fill-opacity="0.95"><title>π0.5: 74.6%</title></rect>
+<text class="score" style="--order:3" x="250.24" y="245.76000000000005" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">74.6</text>
+<text x="250.24" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">π0.5</text>
+<text x="156.62" y="324" font-size="18" font-weight="400" text-anchor="middle" fill="#687B96">RoboColiseum (IF)</text>
+</g></svg>
+<svg class="teaser-panel" viewBox="324.24 155 281 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RoboTwin 2.0 (C2R). WAIM: 73.4%, InternW0-Δ: 71.9%, GigaBrain-0.7: 67.9%, π0.5: 47.9%" font-family="Times New Roman, Times, serif"><g id="benchmark-3" aria-label="RoboTwin 2.0 (C2R)" data-y-min="40" data-y-max="80">
+<line x1="353.24" y1="277" x2="598.48" y2="277" stroke="#A7B4C6" stroke-width="1.2"/>
+<text x="345.24" y="280" font-size="10.5" font-weight="400" text-anchor="end" fill="#718096">40</text>
+<rect style="--order:0" data-model="waim" data-score="73.4" x="353.24" y="185.150" width="38" height="91.850" fill="#0861F2" fill-opacity="0.98"><title>WAIM: 73.4%</title></rect>
+<text class="score" style="--order:0" x="372.24" y="174.14999999999998" font-size="15" font-weight="700" text-anchor="middle" fill="#0861F2">73.4</text>
+<text x="372.24" y="295" font-size="12" font-weight="700" text-anchor="middle" fill="#0861F2">WAIM</text>
+<rect style="--order:1" data-model="internw0delta" data-score="71.9" x="415.65333333333336" y="189.275" width="38" height="87.725" fill="#91B7F2" fill-opacity="0.95"><title>InternW0-Δ: 71.9%</title></rect>
+<text class="score" style="--order:1" x="434.65333333333336" y="178.27499999999998" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">71.9</text>
+<text x="434.65333333333336" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">InternW0-Δ</text>
+<rect style="--order:2" data-model="gigabrain" data-score="67.9" x="478.06666666666666" y="200.275" width="38" height="76.725" fill="#739ACA" fill-opacity="0.8"><title>GigaBrain-0.7: 67.9%</title></rect>
+<text class="score" style="--order:2" x="497.06666666666666" y="189.27499999999998" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">67.9</text>
+<text x="497.06666666666666" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">GigaBrain</text>
+<text x="497.06666666666666" y="308" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">0.7</text>
+<rect style="--order:3" data-model="pi05" data-score="47.9" x="540.48" y="255.275" width="38" height="21.725" fill="#D8E3F2" fill-opacity="0.95"><title>π0.5: 47.9%</title></rect>
+<text class="score" style="--order:3" x="559.48" y="244.275" font-size="15" font-weight="700" text-anchor="middle" fill="#687B96">47.9</text>
+<text x="559.48" y="295" font-size="12" font-weight="400" text-anchor="middle" fill="#687B96">π0.5</text>
+<text x="465.86" y="324" font-size="18" font-weight="400" text-anchor="middle" fill="#687B96">RoboTwin 2.0 (C2R)</text>
+</g></svg>
+  </div><figcaption>Each benchmark uses its own scale. LIBERO and LIBERO-Plus report average success. IF measures instruction following on RoboColiseum. C2R is the Clean2Random setting on RoboTwin 2.0.</figcaption></figure>
+</section>
+<section id="idea" class="wrap section idea" aria-labelledby="idea-title">
+  <div class="section-top"><h2 id="idea-title">Put motion<br>in the visual world.</h2>
+    <p>We train WAIM jointly across embodiments using <strong>action images</strong> as a shared visual action space. Each decoder combines visual features, the instruction and the robot’s current state to generate commands.</p>
+  </div>
+  <div id="action-image-media">
+    <div class="ai-toolbar">
+      <div class="ai-tabs" role="tablist" aria-label="Training demonstrations">
+        <button id="ai-lift" role="tab" aria-selected="true" aria-controls="ai-example">Lift</button>
+        <button id="ai-place" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Place</button>
+        <button id="ai-transfer" role="tab" aria-selected="false" aria-controls="ai-example" tabindex="-1">Transfer</button>
+      </div>
+      <span class="ai-source">Training demonstrations</span>
+    </div>
+    <div class="ai-layout">
+      <div id="ai-example" role="tabpanel" aria-labelledby="ai-lift">
+        <figure class="ai-player" aria-label="Synchronized camera, pose and wrist images">
+          <div class="ai-mobile-views" role="group" aria-label="Camera and action image layout">
+            <button aria-pressed="true" data-view="pair">Compare</button>
+            <button aria-pressed="false" data-view="overlay">Overlay</button>
+            <button aria-pressed="false" data-view="rgb">RGB</button>
+            <button aria-pressed="false" data-view="pose">Action image</button>
+          </div>
+          <div class="ai-pair" data-layout="pair">
+            <div class="ai-view">
+              <div class="ai-label">Camera view
+                <button id="ai-overlay" role="switch" aria-checked="true" aria-controls="ai-camera">Overlay axes<i aria-hidden="true"></i></button>
+              </div>
+              <canvas width="384" height="288" id="ai-camera" role="img" aria-label="Camera view with the action image overlaid"></canvas>
+            </div>
+            <div class="ai-view">
+              <div class="ai-label">Action image<span class="ai-size">384 × 288</span></div>
+              <canvas width="384" height="288" id="ai-map" role="img" aria-label="Colored pose axes at the same instant, on a black background"></canvas>
+            </div>
+          </div>
+          <div class="ai-controls">
+            <button id="ai-play" aria-label="Play demonstration"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="ai-play" d="M4 2 14 8 4 14Z"/><path class="ai-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button>
+            <input id="ai-seek" type="range" aria-label="Demonstration frame" min="1" max="68" value="1" step="1">
+            <span id="ai-count">01 / 68</span>
+          </div>
+          <figcaption class="ai-wrists">
+            <span class="ai-wrist-heading">Wrist tint</span>
+            <span class="ai-wrist" id="ai-left"><span>Left</span><i aria-hidden="true"></i><b>50% closed</b></span>
+            <span class="ai-wrist" id="ai-right"><span>Right</span><i aria-hidden="true"></i><b>50% closed</b></span>
+          </figcaption>
+          <p id="ai-error" hidden role="alert">The demonstration could not load. <button type="button">Try again</button></p>
+        </figure>
+      </div>
+      <div class="ai-notes">
+        <dl>
+          <div>
+            <dt>Channel isolation</dt>
+            <dd>Separate color channels encode gripper closure independently of pose.</dd>
+          </div>
+          <div>
+            <dt>Visual alignment</dt>
+            <dd>Colored axes meet at the projected fingertips and show the gripper’s orientation.</dd>
+          </div>
+          <div>
+            <dt>Depth scaling</dt>
+            <dd>The axes grow as the gripper approaches the camera, making depth visible in 2D.</dd>
+          </div>
+        </dl>
+        <a href="assets/paper/waim-paper.pdf#page=3" target="_blank" rel="noopener">Paper · Sections 3.2–3.3 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="overview" class="wrap section overview"><div class="section-top"><h2>See the plan.<br>Watch it act.</h2><p>Watch Franka and AgiBot G2 manipulate everyday objects. Select a chapter to jump to a task or disturbance test.</p></div><div class="film-layout"><div><video id="paper-film" class="paper-film" controls muted loop playsinline preload="none" poster="assets/figs/film-poster.jpg" data-src="assets/video/waim-real-robot-v24.mp4" aria-label="WAIM real-robot film">Your browser does not support video.</video><div class="film-caption"><span id="film-now">Opening</span><a href="assets/video/waim-real-robot-v24.mp4" download>Download film ↓</a></div></div><div class="film-chapters" aria-label="Video chapters"><p class="chapter-intro">Explore the experiments <span>05:38</span></p><div id="chapter-list"></div><p class="fine-note">Action-image overlays and wrist views are included. Playback rates are shown within each clip.</p></div></div><p class="fine-note">Edited qualitative demonstrations. Franka overlays visualize recorded trajectories; quantitative scores are measured separately and reported in the paper.</p></section>
+<section id="demos" class="section results"><div class="wrap"><div class="section-top"><h2>Two embodiments.<br>Three real-world tasks.</h2><p>A single WAIM model controls a single-arm Franka and a bimanual AgiBot G2. Select a task to compare its measured success rates across robots.</p></div><div id="task-tabs" class="task-tabs" role="tablist" aria-label="Manipulation task"></div><div id="demo-grid" class="demo-grid" role="tabpanel" aria-label="Bowl stacking demonstrations"></div><div class="real-takeaway"><strong>71.67<span>%</span></strong><p>Average success across six task–embodiment pairs.<br><b>+10.84 percentage points</b> over separately trained π₀.₅ baselines.</p></div><p class="fine-note">20 trials per task and embodiment, 120 trials per method. WAIM improves on π₀.₅ in four pairs, ties one and is lower in one. Each player shows an independent rollout; rates are from main paper Table 5.</p></div></section>
+<section id="robustness" class="wrap section"><div class="section-top"><h2>When the scene<br>changes.</h2><p>Color, surface appearance and object placement can change during execution. These AgiBot G2 demonstrations show how the policy responds.</p></div><div class="task-tabs robust-tabs" role="tablist" aria-label="Disturbance type"><button role="tab" id="robust-visual" aria-selected="true" aria-controls="visual-panel" tabindex="0">Visual changes</button><button role="tab" id="robust-physical" aria-selected="false" aria-controls="physical-panel" tabindex="-1">Object displacement</button></div><div class="robustness-group" id="visual-panel" role="tabpanel" aria-labelledby="robust-visual"><div class="group-heading"><h3>Visual disturbances</h3><p>Colored lighting and a patterned tablecloth.</p></div><div class="robust-grid" id="visual-demos"></div></div><div class="robustness-group" id="physical-panel" role="tabpanel" aria-labelledby="robust-physical" hidden><div class="group-heading"><h3>Physical disturbances</h3><p>Objects are moved during the task.</p></div><div class="robust-grid" id="physical-demos"></div></div><p class="fine-note">Qualitative disturbance tests on AgiBot G2, described in Supplement §3. These examples do not establish a separate aggregate success rate.</p></section>
+
+<section id="results" class="wrap section" aria-labelledby="scaling-heading">
+  <div class="section-top">
+    <h2 id="scaling-heading">Scaling <span>Cross-Embodiment</span> Capabilities</h2>
+    <p>How much can one robot learn from another? WAIM improves as it sees more demonstrations from other robots, even when the target robot’s own action data stays fixed.</p>
+  </div>
+  <div class="evidence-row">
+    <div>
+      <h3>Scaling from 1,000 to 7,000 hours</h3>
+      <p>Scores rise on all three benchmarks. RoboTwin shows the largest gain, from 53.16% to 73.4% in the Clean2Random setting.</p>
+      <div id="scaling-legend" class="chart-legend" role="group" aria-label="Select benchmarks to compare"></div>
+    </div>
+    <figure class="chart-block">
+      <svg id="scaling-chart" class="result-plot" role="group" aria-label="Benchmark scores at four demonstration data scales"></svg>
+      <figcaption><strong>Data scaling.</strong> Select a benchmark in the legend to hide or show its bars. Main paper Figure 4.</figcaption>
+    </figure>
+  </div>
+  <div class="evidence-row transfer-row">
+    <div>
+      <h3>Transferring tasks between robots</h3>
+      <p>Both models see other robots perform these five tasks. Neither receives numerical actions for these tasks from the target robot.</p>
+      <p class="transfer-average"><strong>60.8<span>%</span></strong><span>WAIM mean success<br>Without action images · 26.2%</span></p>
+    </div>
+    <figure class="chart-block">
+      <svg id="transfer-chart" class="result-plot" role="group" aria-label="WAIM and baseline success rates on five held-out RoboTwin tasks"></svg>
+      <figcaption><strong>Cross-embodiment task transfer.</strong> 100 rollouts per task on RoboTwin. Main paper Table 4.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="method" class="section method"><div class="wrap"><div class="section-top"><h2>Shared planning.<br>Each robot’s actions.</h2><p>From the current observation, WAIM jointly predicts future camera views and a shared action image plan. Each robot has its own decoder that turns plan features into numerical actions.</p></div><div class="method-stage"><canvas id="method-canvas" aria-label="An observation enters WAIM. It jointly predicts future RGB frames and a shared action image plan. The plan connects to separate decoders for Franka, ALOHA and AgiBot G2."></canvas></div><p class="fine-note">Only the current robot’s decoder runs. It also uses the task instruction and the robot’s state. The frames are illustrative examples from Figure 2.</p><div class="method-steps"><article><span>01</span><h3>Observe the scene</h3><p>Camera images and the task instruction give WAIM the starting state and the goal.</p></article><article><span>02</span><h3>Predict vision and motion</h3><p>The video branch predicts how the scene will change and where the gripper will move.</p></article><article><span>03</span><h3>Decode for each robot</h3><p>The selected decoder converts shared features into actions for a single arm or a pair of arms.</p></article></div><details class="paper-architecture"><summary>Inspect the architecture from the paper <span>+</span></summary><button class="figure-zoom" data-zoom="assets/figs/pipeline.webp" aria-label="Enlarge WAIM architecture figure"><img src="assets/figs/pipeline.webp" width="2400" height="1011" loading="lazy" alt="WAIM paper Figure 2 showing the shared video branch and embodiment-specific action decoders"><span>Expand ↗</span></button><p class="fine-note">Main paper Figure 2. The decoders read shared visual features, language and robot-state conditions.</p></details><div class="representation-evidence"><div><h3>The representation matters.</h3><p>At the same data scale, action images improve on end-effector pose targets and optical flow.</p></div><div id="ablation-bars"></div></div><p class="fine-note">LIBERO-Plus success (%) at 1,000 hours. Main paper Table 6.</p></div></section>
+<section id="citation" class="wrap section citation"><div><h2><img class="citation-mark" src="assets/waim.png" width="226" height="113" alt="WAIM"></h2><p>Scaling Cross-Embodiment Manipulation<br>with World Action Image Models</p><div class="resource-links"><a href="assets/paper/waim-paper.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="assets/paper/waim-supplement.pdf" target="_blank" rel="noopener">Supplement ↗</a><a href="assets/video/waim-real-robot-v24.mp4" download>Film ↓</a></div></div><div class="bibtex"><div><span>BibTeX</span><button id="copy-bib" aria-live="polite">Copy citation</button></div><pre id="bib-text">@unpublished{waim2026,
+  title = {WAIM: Scaling Cross-Embodiment
+           Manipulation with World Action Image Models},
+  author = {Anonymous Authors},
+  year = {2026},
+  note = {Manuscript}
+}</pre><p>Anonymous manuscript. Author information follows the supplied paper.</p></div></section>
+</main><footer class="wrap"><span>World Action Image Models</span><span lang="zh-CN">中国科学院工业人工智能研究所 × 国防科大</span><a href="#home">Back to top ↑</a></footer><div id="chart-tooltip" role="status" hidden></div>
+<dialog id="figure-dialog" aria-label="Enlarged research figure"><div class="dialog-bar"><span id="figure-dialog-title">Research figure</span><div class="dialog-actions"><button id="figure-size" aria-pressed="false">1:1 view</button><button id="close-figure" aria-label="Close enlarged figure">Close ×</button></div></div><div class="dialog-image"><img id="enlarged-figure" alt=""></div></dialog>
+</body></html>

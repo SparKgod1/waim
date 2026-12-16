@@ -1,0 +1,107 @@
+/* The camera and action canvases share their pixel coordinates at every width. */
+#idea .section-top {margin-bottom:32px}
+#idea .section-top strong {color:var(--text);font-weight:600}
+.ai-toolbar,.ai-tabs,.ai-label,.ai-controls,.ai-wrists,.ai-wrist,#ai-overlay {display:flex;align-items:center}
+.ai-toolbar {justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:18px}
+.ai-tabs {gap:clamp(20px,2.6vw,36px)}
+.ai-tabs button,#ai-overlay,#ai-error button {border:0;background:transparent;color:var(--muted);padding:0}
+.ai-tabs button {position:relative;height:48px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ai-tabs button[aria-selected=true],.ai-tabs button:hover,#ai-overlay:hover,#ai-error button {color:var(--accent)}
+.ai-tabs button[aria-selected=true]::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor;border-radius:4px}
+.ai-source,.ai-size,#ai-count {font-size:13px;color:var(--muted)}
+.ai-layout {display:grid;grid-template-columns:minmax(0,2.15fr) minmax(275px,1fr);gap:clamp(32px,4vw,64px)}
+.ai-player {position:relative;min-width:0}
+.ai-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai-label {font-size:16px;line-height:1.2;letter-spacing:-.015em;font-weight:600;height:40px;margin:0 0 6px}
+.ai-label {justify-content:space-between}
+.ai-size,#ai-overlay {font-weight:400;letter-spacing:normal}
+#ai-overlay {font-size:13px;height:100%;gap:8px}
+#ai-overlay i {display:block;position:relative;height:18px;width:32px;background:var(--muted);border-radius:10px}
+#ai-overlay i::after {content:"";position:absolute;width:12px;height:12px;background:var(--bg);top:3px;left:3px;border-radius:100%}
+#ai-overlay[aria-checked=true] i {background:var(--accent)}
+#ai-overlay[aria-checked=true] i::after {left:17px}
+.ai-view canvas {width:100%;height:auto;aspect-ratio:4/3;background:var(--surface);border-radius:8px}
+#ai-map {background:#000}
+.ai-controls {gap:14px;margin-top:12px}
+#ai-play {display:grid;place-items:center;width:36px;height:36px;padding:0;flex:none;border:0;border-radius:50%;background:var(--accent);color:var(--bg)}
+#ai-play:hover {filter:brightness(1.1)}
+#ai-play .ai-pause,#ai-play.is-playing .ai-play {display:none}
+#ai-play.is-playing .ai-pause {display:block}
+#ai-seek {cursor:pointer;min-width:0;flex:1;appearance:none;height:36px;background:transparent;margin:0;--done:0%;--track:linear-gradient(to right,var(--accent) var(--done),var(--line) var(--done))}
+#ai-seek:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+#ai-seek::-webkit-slider-runnable-track {height:4px;background:var(--track);border-radius:5px}
+#ai-seek::-moz-range-track {height:4px;background:var(--track);border-radius:5px}
+#ai-seek::-webkit-slider-thumb {appearance:none;height:14px;width:14px;border-radius:50%;background:var(--accent);margin-top:-5px}
+#ai-seek::-moz-range-thumb {height:14px;width:14px;background:var(--accent);border-radius:100%;border:none}
+#ai-count {white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.ai-wrists {gap:25px;font-size:14px;line-height:1.2;margin-top:12px}
+.ai-wrist-heading {font-weight:600;letter-spacing:-.01em}
+.ai-wrist {flex:1;gap:10px;color:var(--muted);max-width:330px}
+.ai-wrist i {display:block;flex:1;height:28px;background:#000;border:1px solid #ffffff24;border-radius:5px}
+.ai-wrist b {font-size:13px;min-width:76px;text-align:right;font-variant-numeric:tabular-nums;font-weight:400}
+#ai-error {position:absolute;inset:42px 0 auto;margin:0;background:var(--surface);padding:1em}
+#ai-error button {text-decoration:underline}
+.ai-notes {display:flex;flex-direction:column;justify-content:center;gap:25px;padding:22px 0 6px}
+.ai-notes dl {display:grid;gap:24px;margin:0}
+.ai-notes dt {font-size:clamp(19px,1.6vw,22px);letter-spacing:-.025em;line-height:1.22}
+.ai-notes dd {font-size:16px;line-height:1.55;margin:6px 0 0;color:var(--muted);text-wrap:pretty}
+.ai-notes a {width:fit-content;color:var(--accent);font-size:14px}
+.ai-notes a:hover {text-decoration:underline;text-underline-offset:4px}
+.ai-notes a span {margin-left:3px}
+@media(max-width:1130px) {
+ .ai-notes {padding-top:12px;gap:16px}
+ .ai-notes dl {gap:16px}
+ .ai-notes dd {font-size:15px}
+ .ai-wrists {gap:16px;font-size:13px}
+ .ai-wrist {gap:7px}
+ .ai-wrist b {font-size:12px;min-width:70px}
+}
+@media(max-width:975px) {
+ .ai-layout {grid-template-columns:minmax(0,1fr);gap:28px}
+ .ai-notes {padding:0;gap:18px}
+ .ai-notes dl {grid-template-columns:repeat(3,1fr);gap:22px}
+}
+@media(max-width:700px) {
+ #idea .section-top {margin-bottom:20px}
+ .ai-toolbar {display:block;border:0;margin-bottom:4px}
+ .ai-tabs {border-bottom:1px solid var(--line);justify-content:space-between;gap:0}
+ .ai-tabs button {font-size:16px}
+ .ai-source {display:block;font-size:12px;margin-top:14px}
+ .ai-pair {gap:9px}
+ .ai-label {height:36px;font-size:14px;margin-bottom:3px}
+ .ai-size {display:none}
+ #ai-overlay {gap:5px;font-size:12px}
+ #ai-overlay i {width:26px;height:16px}
+ #ai-overlay i::after {width:10px;height:10px}
+ #ai-overlay[aria-checked=true] i::after {left:13px}
+ .ai-controls {gap:11px;margin-top:9px}
+ .ai-wrists {display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:9px}
+ .ai-wrist {font-size:12px;gap:6px}
+ .ai-wrist i {height:23px}
+ .ai-wrist-heading {grid-column:1/-1}
+ .ai-wrist:has(+ [hidden]) {grid-column:1/-1}
+ .ai-notes dl {grid-template-columns:1fr;gap:15px}
+ .ai-notes dt {font-size:17px;font-weight:600}
+ .ai-notes dd {margin-top:3px}
+ .ai-notes a {font-size:13px}
+}
+@media(max-width:600px) {
+ .ai-view canvas {border-radius:5px}
+}
+@media(max-width:370px) {
+ .ai-wrists {gap:7px 9px}
+ .ai-wrist,.ai-wrist b {font-size:11px}
+ .ai-wrist b {min-width:62px}
+}
+.ai-mobile-views {display:none}
+@media(max-width:600px) {
+ .ai-mobile-views {display:flex;background:var(--surface);border-radius:7px;padding:3px;margin:12px 0 5px}
+ .ai-mobile-views button {border:0;font-size:clamp(11px,3.3vw,14px);padding:0 5px;flex:auto;height:36px;color:var(--muted);background:transparent;border-radius:5px}
+ .ai-mobile-views [aria-pressed=true] {background:var(--accent);color:var(--bg)}
+ .ai-pair:not([data-layout=pair]) {grid-template-columns:1fr;margin-top:10px}
+ .ai-pair:not([data-layout=pair]) .ai-label,
+ .ai-pair[data-layout=pose] .ai-view:first-child,
+ .ai-pair:is([data-layout=overlay],[data-layout=rgb]) .ai-view:last-child {display:none}
+ .ai-label {font-size:13px;height:26px}
+ #ai-overlay {display:none}
+}
