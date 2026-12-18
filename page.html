@@ -23,9 +23,8 @@
       <h1 id="hero-title">World Action<br><span>Image Models.</span></h1>
       <p class="hero-subtitle">Scaling cross-embodiment manipulation<br> with a shared visual action plan.</p>
       <div class="hero-links">
-        <a class="button primary" href="assets/paper/waim-paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="https://arxiv.org/pdf/2612.26898" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
         <a class="button" href="#overview"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 2l10 6L2 14Z" fill="currentColor"/></svg>Watch the film</a>
-        <a class="supplement-link" href="assets/paper/waim-supplement.pdf" target="_blank" rel="noopener">Supplement ↗</a>
       </div>
       <p class="authors">Anonymous authors</p>
       <p class="affiliation" lang="zh-CN">中国科学院工业人工智能研究所 × 国防科大</p>
@@ -41,7 +40,7 @@
 </section>
 
 <section id="benchmarks" class="wrap section" aria-labelledby="benchmark-title">
-  <div class="band-heading"><h2 id="benchmark-title">One model. Four benchmarks.</h2><a href="assets/paper/waim-paper.pdf#page=1" target="_blank" rel="noopener">Paper · Figure 1 <span aria-hidden="true">↗</span></a></div>
+  <div class="band-heading"><h2 id="benchmark-title">One model. Four benchmarks.</h2><a href="https://arxiv.org/pdf/2612.26898#page=1" target="_blank" rel="noopener">Paper · Figure 1 <span aria-hidden="true">↗</span></a></div>
   <figure class="teaser"><div class="teaser-chart"><span class="teaser-unit">Score (%)</span>
 <svg class="teaser-panel" viewBox="15.0 -7 281 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LIBERO. WAIM: 99.2%, Cosmos-Policy: 98.5%, Fast-WAM: 97.6%, π0.5: 96.9%" font-family="Times New Roman, Times, serif"><g id="benchmark-0" aria-label="LIBERO" data-y-min="95" data-y-max="100">
 <line x1="44" y1="115" x2="289.24" y2="115" stroke="#A7B4C6" stroke-width="1.2"/>
@@ -180,7 +179,7 @@
             <dd>We scale all three axes by the inverse of the gripper’s depth in the camera frame. The closer the gripper, the longer the axes appear.</dd>
           </div>
         </dl>
-        <a href="assets/paper/waim-paper.pdf#page=3" target="_blank" rel="noopener">Paper · Sections 3.2–3.3 <span aria-hidden="true">↗</span></a>
+        <a href="https://arxiv.org/pdf/2612.26898#page=3" target="_blank" rel="noopener">Paper · Sections 3.2–3.3 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </div>
@@ -219,7 +218,7 @@
 </section>
 
 <section id="method" class="section method"><div class="wrap"><div class="section-top"><h2>Shared planning.<br>Each robot’s actions.</h2><p>From the current observation, WAIM jointly predicts future camera views and a shared action image plan. Each robot has its own decoder that turns plan features into numerical actions.</p></div><div class="method-stage"><canvas id="method-canvas" aria-label="An observation enters WAIM. It jointly predicts future RGB frames and a shared action image plan. The plan connects to separate decoders for Franka, ALOHA and AgiBot G2."></canvas></div><p class="fine-note">Only the current robot’s decoder runs. It also uses the task instruction and the robot’s state. The frames are illustrative examples from Figure 2.</p><div class="method-steps"><article><span>01</span><h3>Observe the scene</h3><p>Camera images and the task instruction give WAIM the starting state and the goal.</p></article><article><span>02</span><h3>Predict vision and motion</h3><p>The video branch predicts how the scene will change and where the gripper will move.</p></article><article><span>03</span><h3>Decode for each robot</h3><p>The selected decoder converts shared features into actions for a single arm or a pair of arms.</p></article></div><details class="paper-architecture"><summary>Inspect the architecture from the paper <span>+</span></summary><button class="figure-zoom" data-zoom="assets/figs/pipeline.webp" aria-label="Enlarge WAIM architecture figure"><img src="assets/figs/pipeline.webp" width="2400" height="1011" loading="lazy" alt="WAIM paper Figure 2 showing the shared video branch and embodiment-specific action decoders"><span>Expand ↗</span></button><p class="fine-note">Main paper Figure 2. The decoders read shared visual features, language and robot-state conditions.</p></details><div class="representation-evidence"><div><h3>The representation matters.</h3><p>At the same data scale, action images improve on end-effector pose targets and optical flow.</p></div><div id="ablation-bars"></div></div><p class="fine-note">LIBERO-Plus success (%) at 1,000 hours. Main paper Table 6.</p></div></section>
-<section id="citation" class="wrap section citation"><div><h2><img class="citation-mark" src="assets/waim.png" width="226" height="113" alt="WAIM"></h2><p>Scaling Cross-Embodiment Manipulation<br>with World Action Image Models</p><div class="resource-links"><a href="assets/paper/waim-paper.pdf" target="_blank" rel="noopener">Paper ↗</a><a href="assets/paper/waim-supplement.pdf" target="_blank" rel="noopener">Supplement ↗</a><a href="assets/video/waim-real-robot-v24.mp4" download>Film ↓</a></div></div><div class="bibtex"><div><span>BibTeX</span><button id="copy-bib" aria-live="polite">Copy citation</button></div><pre id="bib-text">@unpublished{waim2026,
+<section id="citation" class="wrap section citation"><div><h2><img class="citation-mark" src="assets/waim.png" width="226" height="113" alt="WAIM"></h2><p>Scaling Cross-Embodiment Manipulation<br>with World Action Image Models</p><div class="resource-links"><a href="https://arxiv.org/pdf/2612.26898" target="_blank" rel="noopener">Paper ↗</a><a href="assets/video/waim-real-robot-v24.mp4" download>Film ↓</a></div></div><div class="bibtex"><div><span>BibTeX</span><button id="copy-bib" aria-live="polite">Copy citation</button></div><pre id="bib-text">@unpublished{waim2026,
   title = {WAIM: Scaling Cross-Embodiment
            Manipulation with World Action Image Models},
   author = {Anonymous Authors},
