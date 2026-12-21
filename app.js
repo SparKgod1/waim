@@ -12,7 +12,7 @@
     clearTimeout(s.unloadTimer);
     if (v.hasAttribute('src') && !v.error) return;
     v.src = v.dataset.src;
-    v.preload = 'metadata';
+    v.preload = v === cover ? 'auto' : 'metadata';
     v.load();
   }
   function suspend(v) {
@@ -49,7 +49,16 @@
       if (e.intersectionRatio >= .18 && !s.visible) {s.visible = true; sync(v)}
     }
   },{threshold:[0,.08,.18]});
+  // Keep offscreen posters out of the cover's initial download.
+  const posters = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.poster = target.dataset.poster;
+      posters.unobserve(target);
+    }
+  }, {rootMargin:'500px 0px'});
   function observe(v) {
+    if (v.dataset.poster) posters.observe(v);
     const s = {manual:false,visible:false,position:0,pausedByPage:0};
     media.set(v,s);
     v.muted = true;
@@ -65,6 +74,7 @@
   }
   function unobserve(v) {
     const s=media.get(v);
+    posters.unobserve(v);
     observer.unobserve(v);suspend(v);clearTimeout(s.unloadTimer);release(v,s);media.delete(v);
   }
   window.WAIM_MEDIA={observe,suspend,load};
@@ -78,7 +88,12 @@
       cover.load();
     }
     cover.poster=portrait.matches ? cover.dataset.smallPoster : cover.dataset.widePoster;
-    cover.dataset.src=portrait.matches ? cover.dataset.small : cover.dataset.wide;
+    // Pick once per layout so changes in network estimates never restart a loop.
+    const net = navigator.connection;
+    const lite = net?.saveData || /^(slow-2g|2g|3g)$/.test(net?.effectiveType) ||
+      net?.downlink < (portrait.matches ? 2.5 : 3.5);
+    const layout = portrait.matches ? 'small' : 'wide';
+    cover.dataset.src = (lite && cover.dataset[layout + 'Lite']) || cover.dataset[layout];
     $('#cover-scene').textContent=portrait.matches?'220 pretraining episodes':'360 pretraining episodes';
     if (state) sync(cover);
   }
@@ -240,7 +255,7 @@
     document.querySelectorAll('#task-tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',String(i===currentTask));b.tabIndex=i===currentTask?0:-1});
     $('#demo-grid').setAttribute('aria-labelledby',`task-${currentTask}`);
     $('#demo-grid').setAttribute('aria-label',`${D.real.tasks[currentTask]} demonstrations`);
-    $('#demo-grid').innerHTML=D.videos.filter(v=>v.taskIndex===currentTask).map(v=>{const i=v.robotIndex,t=v.taskIndex;return `<article class="demo-card"><h3>${v.robot}<small>${i?'Bimanual':'Single-arm'}</small></h3><video controls muted loop playsinline preload="none" poster="${v.poster}" data-src="${v.src}" aria-label="${v.robot}: ${v.task}"></video><p class="play-label">${v.note}</p>${[['WAIM',D.real.ours[t][i],'ours'],['π₀.₅',D.real.pi05[t][i],''],['FastWAM',D.real.fastwam[t][i],'']].map(([n,val,cls])=>`<div class="rate-row ${cls}"><span>${n}</span><div class="track"><span style="width:${val}%"></span></div><b>${val}%</b></div>`).join('')}</article>`}).join('');$('#demo-grid').querySelectorAll('video').forEach(observe)
+    $('#demo-grid').innerHTML=D.videos.filter(v=>v.taskIndex===currentTask).map(v=>{const i=v.robotIndex,t=v.taskIndex;return `<article class="demo-card"><h3>${v.robot}<small>${i?'Bimanual':'Single-arm'}</small></h3><video controls muted loop playsinline preload="none" data-poster="${v.poster}" data-src="${v.src}" aria-label="${v.robot}: ${v.task}"></video><p class="play-label">${v.note}</p>${[['WAIM',D.real.ours[t][i],'ours'],['π₀.₅',D.real.pi05[t][i],''],['FastWAM',D.real.fastwam[t][i],'']].map(([n,val,cls])=>`<div class="rate-row ${cls}"><span>${n}</span><div class="track"><span style="width:${val}%"></span></div><b>${val}%</b></div>`).join('')}</article>`}).join('');$('#demo-grid').querySelectorAll('video').forEach(observe)
   }
   $('#task-tabs').innerHTML=D.real.tasks.map((t,i)=>`<button role="tab" id="task-${i}" aria-controls="demo-grid" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-task="${i}">${t}</button>`).join('');
   $('#task-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;currentTask=Number(b.dataset.task);renderDemos()});keyboardTabs($('#task-tabs'));renderDemos();

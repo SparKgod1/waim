@@ -199,9 +199,19 @@
   window.WAIM_METHOD_CYCLE=cycle;
   window.renderAt=(t,theme='light')=>{manual=true;clock=Math.max(0,t);manualTheme=theme;sync()};
   window.renderMethod=render;
-  window.WAIM_METHOD_READY=Promise.all(Object.entries(resources).map(([key,path])=>{
-    const im=media[key]=new Image();im.src='assets/'+path;return im.decode();
-  })).then(()=>{ready=true;sync()});
+  // The standalone animation loads immediately. On the paper page it sits near the footer.
+  window.WAIM_METHOD_READY = new Promise((resolve, reject) => {
+    const load = () => Promise.all(Object.entries(resources).map(([key,path])=>{
+      const im=media[key]=new Image();im.src='assets/'+path;return im.decode();
+    })).then(resolve,reject);
+    if (!document.getElementById('cover-film')) return load();
+    const nearby = new IntersectionObserver(entries=>{
+      if (!entries.some(e=>e.isIntersecting)) return;
+      nearby.disconnect();
+      load();
+    }, {rootMargin:'800px 0px'});
+    nearby.observe(canvas);
+  }).then(()=>{ready=true;sync()});
   new ResizeObserver(render).observe(canvas);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
   document.addEventListener('visibilitychange',sync);

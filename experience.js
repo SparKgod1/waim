@@ -17,7 +17,7 @@
   function updateChapter(){const t=film.currentTime;document.querySelectorAll('.chapter').forEach(b=>{if(t>=Number(b.dataset.start)&&t<Number(b.dataset.end))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});const i=D.film.chapters.findIndex(c=>t>=c.start&&t<c.end);$('#film-now').textContent=i>0?`${names[i-1]} · ${time(t)}`:'Opening'}
   film.addEventListener('timeupdate',updateChapter);
 
-  function cards(items){return items.map(v=>`<article class="robust-card"><video controls muted loop playsinline preload="none" poster="${v.poster}" data-src="${v.src}" aria-label="AgiBot G2 ${v.task}: ${v.title}"></video><div class="robust-title"><h4>${v.title}</h4><span>${v.task}</span></div><p>${v.description}</p></article>`).join('')}
+  function cards(items){return items.map(v=>`<article class="robust-card"><video controls muted loop playsinline preload="none" data-poster="${v.poster}" data-src="${v.src}" aria-label="AgiBot G2 ${v.task}: ${v.title}"></video><div class="robust-title"><h4>${v.title}</h4><span>${v.task}</span></div><p>${v.description}</p></article>`).join('')}
   $('#visual-demos').innerHTML=cards(D.robustness.slice(0,2));$('#physical-demos').innerHTML=cards(D.robustness.slice(2));document.querySelectorAll('.robust-card video').forEach(window.WAIM_MEDIA.observe);
   const robustTabs=$('.robust-tabs');
   robustTabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;robustTabs.querySelectorAll('button').forEach(tab=>{const active=tab===b;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;const panel=document.getElementById(tab.getAttribute('aria-controls'));panel.hidden=!active;if(!active)panel.querySelectorAll('video').forEach(window.WAIM_MEDIA.suspend)})});
