@@ -11,9 +11,12 @@
     if (!s) return;
     clearTimeout(s.unloadTimer);
     if (v.hasAttribute('src') && !v.error) return;
-    v.src = v.dataset.src;
     v.preload = v === cover ? 'auto' : 'metadata';
-    v.load();
+    if (v === cover) {
+      s.buffering = true;
+      s.started = performance.now();
+    }
+    v.src = v.dataset.src;
   }
   function suspend(v) {
     const s = media.get(v);
@@ -34,9 +37,9 @@
   function sync(v) {
     const s=media.get(v);
     if (!s || !s.visible || !v.isConnected) return;
-    if (v===cover && motionPaused && !v.hasAttribute('src')) return;
+    if (v===cover && (motionPaused || document.hidden) && !v.hasAttribute('src')) return;
     load(v);
-    const run = !motionPaused && !document.hidden && !s.manual;
+    const run = !motionPaused && !document.hidden && !s.manual && !s.buffering;
     v.autoplay = run;
     if (run && v.paused) v.play().catch(()=>{});
     if (!run && !v.paused && (motionPaused || document.hidden)) { s.pausedByPage++; v.pause(); }
@@ -80,6 +83,31 @@
   window.WAIM_MEDIA={observe,suspend,load};
   const cover = $('#cover-film'), motionButton = $('#motion-toggle');
   const portrait = matchMedia('(max-width:700px)');
+  function showCoverPoster() {
+    cover.poster = portrait.matches ? cover.dataset.smallPoster : cover.dataset.widePoster;
+  }
+  // Start once the measured download can finish within the first loop, with
+  // headroom for large keyframes. A browser that caps preloading needs play()
+  // to fetch the rest, so don't wait for more data after it suspends loading.
+  function startBufferedCover(event) {
+    const s = media.get(cover);
+    if (!s?.buffering || !cover.hasAttribute('src') || cover.error) return;
+    if (event.type !== 'suspend') {
+      if (!cover.buffered.length || !Number.isFinite(cover.duration)) return;
+      const end = cover.buffered.end(0);
+      const elapsed = (performance.now() - s.started) / 1000;
+      const remaining = (cover.duration - end) * elapsed / end;
+      if (end < cover.duration - .01 &&
+          (cover.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA ||
+           remaining > (cover.duration - cover.currentTime) * .86)) return;
+    }
+    s.buffering = false;
+    sync(cover);
+  }
+  for (const event of ['canplaythrough','progress','suspend']) {
+    cover.addEventListener(event, startBufferedCover);
+  }
+  cover.addEventListener('error',showCoverPoster);
   function chooseCover(){
     const state=media.get(cover);
     if (state && cover.hasAttribute('src')) {
@@ -87,13 +115,11 @@
       cover.removeAttribute('src');
       cover.load();
     }
-    cover.poster=portrait.matches ? cover.dataset.smallPoster : cover.dataset.widePoster;
-    // Pick once per layout so changes in network estimates never restart a loop.
-    const net = navigator.connection;
-    const lite = net?.saveData || /^(slow-2g|2g|3g)$/.test(net?.effectiveType) ||
-      net?.downlink < (portrait.matches ? 2.5 : 3.5);
-    const layout = portrait.matches ? 'small' : 'wide';
-    cover.dataset.src = (lite && cover.dataset[layout + 'Lite']) || cover.dataset[layout];
+    // With preload=auto the decoded first frame doubles as the full-resolution poster.
+    // Only fetch the separate image when motion is disabled or the video fails.
+    cover.dataset.src = portrait.matches ? cover.dataset.small : cover.dataset.wide;
+    if (motionPaused) showCoverPoster();
+    else cover.removeAttribute('poster');
     $('#cover-scene').textContent=portrait.matches?'220 pretraining episodes':'360 pretraining episodes';
     if (state) sync(cover);
   }
